@@ -1,6 +1,5 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using System.Web.Mvc;
+﻿using System.Collections.Generic;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace Bookstore.Web.ViewModel.Address
 {
@@ -8,13 +7,15 @@ namespace Bookstore.Web.ViewModel.Address
     {
         public AddressCreateUpdateViewModel() { }
 
-        public AddressCreateUpdateViewModel(string returnUrl)
+        public AddressCreateUpdateViewModel(string? returnUrl)
         {
             ReturnUrl = returnUrl;
         }
 
-        public AddressCreateUpdateViewModel(Domain.Addresses.Address address, string returnUrl)
+        public AddressCreateUpdateViewModel(Domain.Addresses.Address? address, string? returnUrl)
         {
+            ReturnUrl = returnUrl;
+            if (address == null) return;
             Id = address.Id;
             AddressLine1 = address.AddressLine1;
             AddressLine2 = address.AddressLine2;
@@ -22,7 +23,6 @@ namespace Bookstore.Web.ViewModel.Address
             Country = address.Country;
             State = address.State;
             ZipCode = address.ZipCode;
-            ReturnUrl = returnUrl;
         }
 
         public int Id { get; set; }
@@ -39,7 +39,7 @@ namespace Bookstore.Web.ViewModel.Address
 
         public string ZipCode { get; set; }
 
-        public string ReturnUrl { get; set; }
+        public string? ReturnUrl { get; set; }
 
         public IEnumerable<SelectListItem> States => new List<SelectListItem>
         {
